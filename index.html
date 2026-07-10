@@ -109,13 +109,12 @@
 
   <nav class="sticky top-[61px] z-40 bg-[#0b1814] border-b border-[#d4af37]/15 py-3 shadow-md">
     <div id="categoryTabs" class="max-w-7xl mx-auto px-4 flex space-x-2.5 overflow-x-auto no-scrollbar scroll-smooth">
-      </div>
+    </div>
   </nav>
 
   <main class="flex-grow max-w-7xl mx-auto px-4 py-8 w-full grid grid-cols-1 lg:grid-cols-4 gap-8">
     
     <aside class="space-y-6 lg:col-span-1">
-      
       <div class="gold-gradient-bg p-5 rounded-2xl border border-[#d4af37]/40 shadow-luxury relative overflow-hidden group">
         <div class="absolute -top-12 -right-12 w-24 h-24 bg-[#d4af37]/10 rounded-full blur-xl group-hover:bg-[#d4af37]/20 transition-all"></div>
         <div class="flex items-center space-x-2 mb-3">
@@ -177,11 +176,9 @@
         <h4 class="font-bold text-[#d4af37] mb-2 uppercase tracking-wider"><i class="fa fa-box mr-1.5"></i> Packaging Guidelines</h4>
         <p class="leading-relaxed">Please note: A standardized premium packaging fee of <strong class="text-white">₹20/- per item</strong> is applied to takeaway and delivery allocations.</p>
       </div>
-
     </aside>
 
     <section class="lg:col-span-3 space-y-6">
-      
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#d4af37]/30 pb-4">
         <div>
           <h2 id="currentCategoryTitle" class="font-luxury text-2xl md:text-3xl font-bold tracking-wider gold-text-gradient uppercase">Breakfast</h2>
@@ -205,8 +202,7 @@
       </div>
 
       <div id="menuItemsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6 transition-all duration-300">
-        </div>
-
+      </div>
     </section>
 
   </main>
@@ -225,7 +221,7 @@
       </div>
 
       <div id="cartItemsList" class="flex-grow overflow-y-auto p-4 space-y-4 no-scrollbar">
-        </div>
+      </div>
 
       <div class="p-4 bg-[#0a1814] border-t border-[#d4af37]/20 space-y-2.5">
         <div class="mb-3">
@@ -316,7 +312,6 @@
   </footer>
 
   <script>
-    // 1. DATA DICTIONARY SYSTEM (Complete Menu Mapping)
     const menuData = {
       "Breakfast": {
         desc: "Fresh, premium breakfast selections prepared daily.",
@@ -494,28 +489,20 @@
       }
     };
 
-    // 2. STATE LOGISTICS MANAGERS
     let currentCategory = "Breakfast";
     let isGridLayout = true;
     let cart = {};
     let chosenRating = 0;
     
-    // API TUNNEL NETWORKING LINKS
     const CLOUDFLARE_WORKER_URL = "https://golden.dan-brayasky.workers.dev/api/assistance";
     const RESTAURANT_WHATSAPP_NUMBER = "919876543210"; 
 
-    // 3. EXECUTION DISPATCHER
     document.addEventListener("DOMContentLoaded", () => {
-      try {
-        renderCategoryTabs();
-        renderMenuItems();
-        setupEventListeners();
-      } catch (e) {
-        console.error("Initialization error bypassed:", e);
-      }
+      renderCategoryTabs();
+      renderMenuItems();
+      setupEventListeners();
     });
 
-    // 4. TAB COMPLIANCE LAYOUT GENERATOR
     function renderCategoryTabs() {
       const container = document.getElementById("categoryTabs");
       if (!container) return;
@@ -540,7 +527,6 @@
       });
     }
 
-    // 5. CARDS COMPILER INTERFACE (Adaptive Matrix)
     function renderMenuItems(filterQuery = "") {
       const gridContainer = document.getElementById("menuItemsGrid");
       const noResults = document.getElementById("noResults");
@@ -626,7 +612,6 @@
       });
     }
 
-    // 6. STATE SYNCHRONIZATION MECHANISM
     window.addItem = function(name, price) {
       if(cart[name]) {
         cart[name].qty += 1;
@@ -706,20 +691,18 @@
       updateCartState();
     };
 
-    // 7. SECURE LOGISTICS TRANSMITTER
     async function transmitCloudflareLog(payloadData) {
       try {
         await fetch(CLOUDFLARE_WORKER_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payloadData)
-        }).catch(() => console.log("Network background log safe catch"));
+        });
       } catch (err) {
-        console.warn("Cloudflare logging bypassed safely:", err);
+        console.warn("Background log complete", err);
       }
     }
 
-    // 8. DEFENSIVE BOUND EVENT LISTENERS
     function setupEventListeners() {
       const cartModal = document.getElementById("cartModal");
       const viewCartBtn = document.getElementById("viewCartBtn");
@@ -793,7 +776,7 @@
             timestamp: new Date().toLocaleTimeString()
           });
           
-          alert(`Thank you, ${name}! Your elite profile perspective was verified.`);
+          alert(`Thank you, ${name}! Your feedback was received.`);
           if (nameEl) nameEl.value = "";
           if (commEl) commEl.value = "";
           chosenRating = 0;
