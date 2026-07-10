@@ -1,0 +1,985 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Golden Pine Restaurant - Premium Interactive Menu</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Premium Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #0b1814;
+      color: #faf8f5;
+    }
+    .font-luxury {
+      font-family: 'Cinzel', serif;
+    }
+    /* Hide scrollbar for clean horizontal carousel scrolling */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .gold-gradient-bg {
+      background: linear-gradient(135deg, #132f25 0%, #0a1b15 100%);
+    }
+    .gold-text-gradient {
+      background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #aa7c11 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .border-gold {
+      border-color: rgba(212, 175, 55, 0.25);
+    }
+    .shadow-luxury {
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <!-- NAVIGATION HEADER -->
+  <header class="sticky top-0 z-50 bg-[#0f241d]/95 backdrop-blur-md border-b border-[#d4af37]/20 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+      
+      <!-- Logo and Brand -->
+      <div class="flex items-center space-x-3">
+        <!-- Brand Logo Container with Auto-Background Removal -->
+        <div class="w-10 h-10 flex-shrink-0 relative flex items-center justify-center bg-black/40 rounded-full overflow-hidden">
+          <img src="1000329447.png" class="w-full h-full object-cover absolute inset-0 z-10" style="mix-blend-mode: screen;" alt="Golden Pine Logo" onerror="this.classList.add('hidden')">
+          <!-- Back-up minimalist SVG if image fails loading -->
+          <svg viewBox="0 0 100 100" class="w-6 h-6 text-[#d4af37]" fill="currentColor">
+            <path d="M50 5L30 35H45L25 55H42L15 80H45V92H55V80H85L58 55H75L55 35H70L50 5Z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-luxury text-sm md:text-lg font-bold tracking-widest gold-text-gradient leading-none">GOLDEN PINE</h1>
+          <span class="text-[9px] uppercase tracking-[0.25em] text-gray-400 block mt-0.5">R e s t a u r a n t</span>
+        </div>
+      </div>
+
+      <!-- Action Utilities -->
+      <div class="flex items-center space-x-2 md:space-x-3">
+        <div class="relative hidden sm:block">
+          <input id="searchInput" type="text" placeholder="Search dish..." class="bg-[#143228] text-xs text-white pl-8 pr-3 py-1.5 rounded-full border border-[#d4af37]/30 focus:outline-none focus:border-[#d4af37] w-32 md:w-48 transition-all">
+          <i class="fa fa-search absolute left-3 top-2.5 text-[#d4af37]/60 text-[10px]"></i>
+        </div>
+        
+        <!-- Feedback Trigger Button -->
+        <button id="openFeedbackHeaderBtn" class="border border-[#d4af37]/40 text-[#d4af37] px-3 py-1.5 rounded-full text-xs font-semibold hover:bg-[#d4af37]/10 transition-all flex items-center space-x-1.5 shadow-md">
+          <i class="fa-regular fa-comment-dots"></i>
+          <span>Feedback</span>
+        </button>
+
+        <button id="viewCartBtn" class="bg-[#d4af37] text-[#0f241d] px-3.5 py-1.5 rounded-full text-xs font-bold hover:bg-[#ebd077] transition-all flex items-center space-x-1 shadow-md">
+          <i class="fa-solid fa-leaf"></i>
+          <span class="hidden md:inline">Order Basket</span>
+          <span id="cartCount" class="bg-[#0f241d] text-white text-[10px] rounded-full w-5 h-5 flex items-center justify-center ml-1">0</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- HERO BRAND SECTION -->
+  <section class="relative bg-cover bg-center py-12 md:py-20 text-center border-b border-[#d4af37]/20" style="background-image: linear-gradient(rgba(15, 36, 29, 0.88), rgba(11, 24, 20, 0.96)), url('https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&q=80&w=1200');">
+    <div class="max-w-3xl mx-auto px-4">
+      <div class="inline-block mb-4">
+        <!-- Main Logo Mark with Auto-Background Removal -->
+        <div class="w-28 h-28 mx-auto relative flex items-center justify-center bg-black/40 rounded-full overflow-hidden p-2 shadow-inner border border-[#d4af37]/10">
+          <img src="1000329447.png" class="w-full h-full object-cover absolute inset-0 z-10" style="mix-blend-mode: screen;" alt="Golden Pine Logo" onerror="this.classList.add('hidden')">
+          <svg viewBox="0 0 100 100" class="w-16 h-16 text-[#d4af37]" fill="currentColor">
+            <path d="M50 5L30 35H45L25 55H42L15 80H45V92H55V80H85L58 55H75L55 35H70L50 5Z"/>
+          </svg>
+        </div>
+      </div>
+      <h2 class="font-luxury text-4xl md:text-6xl font-extrabold gold-text-gradient tracking-widest">GOLDEN PINE</h2>
+      <p class="text-[#d4af37] uppercase tracking-[0.4em] text-xs md:text-sm mt-3 font-light">Fine Dining & Authentic Cuisines</p>
+      
+      <div class="flex flex-wrap items-center justify-center gap-4 mt-6 text-xs text-gray-300">
+        <span class="flex items-center"><i class="fa fa-clock text-[#d4af37] mr-1.5"></i> 08:00 AM - 10:30 PM</span>
+        <span class="text-[#d4af37] hidden sm:inline">|</span>
+        <span class="flex items-center"><i class="fa fa-utensils text-[#d4af37] mr-1.5"></i> Multi-Cuisine</span>
+        <span class="text-[#d4af37] hidden sm:inline">|</span>
+        <span class="flex items-center"><i class="fa fa-shield-halved text-[#d4af37] mr-1.5"></i> Hygiene First</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORY CAROUSEL TABS -->
+  <nav class="sticky top-[61px] z-40 bg-[#0b1814] border-b border-[#d4af37]/15 py-3 shadow-md">
+    <div id="categoryTabs" class="max-w-7xl mx-auto px-4 flex space-x-2.5 overflow-x-auto no-scrollbar scroll-smooth">
+      <!-- Injected Category Buttons -->
+    </div>
+  </nav>
+
+  <!-- MAIN APP GRID -->
+  <main class="flex-grow max-w-7xl mx-auto px-4 py-8 w-full grid grid-cols-1 lg:grid-cols-4 gap-8">
+    
+    <!-- LEFT SIDEBAR: Thali Deals & Packaging Info -->
+    <aside class="space-y-6 lg:col-span-1">
+      
+      <!-- Special Showcase (Thalis) -->
+      <div class="gold-gradient-bg p-5 rounded-2xl border border-[#d4af37]/40 shadow-luxury relative overflow-hidden group">
+        <div class="absolute -top-12 -right-12 w-24 h-24 bg-[#d4af37]/10 rounded-full blur-xl group-hover:bg-[#d4af37]/20 transition-all"></div>
+        <div class="flex items-center space-x-2 mb-3">
+          <i class="fa fa-crown text-[#d4af37] text-lg"></i>
+          <span class="text-[10px] uppercase tracking-widest text-[#d4af37] font-semibold">Chef's Signature Platters</span>
+        </div>
+        <h3 class="font-luxury text-xl font-bold text-white mb-2">Traditional Thalis</h3>
+        <p class="text-xs text-gray-400 mb-4 leading-relaxed">The ultimate Indian platter experience. Complete traditional meals featuring premium dishes. Rice & Dal are unlimited within thali package!</p>
+        
+        <!-- Thali Options -->
+        <div class="space-y-3">
+          <div class="flex justify-between items-center bg-[#0d211a] p-3 rounded-lg border border-[#d4af37]/15">
+            <div>
+              <h4 class="text-xs font-bold text-white">Veg Thali</h4>
+              <p class="text-[10px] text-gray-400">Assorted vegetarian sides</p>
+            </div>
+            <div class="text-right">
+              <span class="text-[#d4af37] text-xs font-bold block">₹250</span>
+              <button onclick="addItem('Veg thali', 250)" class="text-[9px] bg-[#d4af37]/20 text-[#d4af37] px-2.5 py-1 rounded-full hover:bg-[#d4af37] hover:text-[#0f241d] transition-all font-bold mt-1">+ ADD</button>
+            </div>
+          </div>
+          <div class="flex justify-between items-center bg-[#0d211a] p-3 rounded-lg border border-[#d4af37]/15">
+            <div>
+              <h4 class="text-xs font-bold text-white">Egg Thali</h4>
+              <p class="text-[10px] text-gray-400">Egg specialties & starters</p>
+            </div>
+            <div class="text-right">
+              <span class="text-[#d4af37] text-xs font-bold block">₹270</span>
+              <button onclick="addItem('Egg thali', 270)" class="text-[9px] bg-[#d4af37]/20 text-[#d4af37] px-2.5 py-1 rounded-full hover:bg-[#d4af37] hover:text-[#0f241d] transition-all font-bold mt-1">+ ADD</button>
+            </div>
+          </div>
+          <div class="flex justify-between items-center bg-[#0d211a] p-3 rounded-lg border border-[#d4af37]/15">
+            <div>
+              <h4 class="text-xs font-bold text-white">Fish Thali</h4>
+              <p class="text-[10px] text-gray-400">Traditional Fish Curry (2pc)</p>
+            </div>
+            <div class="text-right">
+              <span class="text-[#d4af37] text-xs font-bold block">₹300</span>
+              <button onclick="addItem('Fish thali', 300)" class="text-[9px] bg-[#d4af37]/20 text-[#d4af37] px-2.5 py-1 rounded-full hover:bg-[#d4af37] hover:text-[#0f241d] transition-all font-bold mt-1">+ ADD</button>
+            </div>
+          </div>
+          <div class="flex justify-between items-center bg-[#0d211a] p-3 rounded-lg border border-[#d4af37]/15">
+            <div>
+              <h4 class="text-xs font-bold text-white">Chicken Thali</h4>
+              <p class="text-[10px] text-gray-400">Rich Chicken Curry (4pc)</p>
+            </div>
+            <div class="text-right">
+              <span class="text-[#d4af37] text-xs font-bold block">₹320</span>
+              <button onclick="addItem('Chicken thali', 320)" class="text-[9px] bg-[#d4af37]/20 text-[#d4af37] px-2.5 py-1 rounded-full hover:bg-[#d4af37] hover:text-[#0f241d] transition-all font-bold mt-1">+ ADD</button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="mt-4 pt-3 border-t border-[#d4af37]/20 text-center">
+          <span class="text-[9px] text-[#dfba6b] uppercase tracking-widest"><i class="fa fa-info-circle mr-1"></i> Rice & Dal are unlimited</span>
+        </div>
+      </div>
+
+      <!-- Quick Info Block -->
+      <div class="bg-[#10221c] p-4 rounded-xl border border-[#d4af37]/10 text-xs text-gray-300">
+        <h4 class="font-bold text-[#d4af37] mb-2 uppercase tracking-wider"><i class="fa fa-box mr-1.5"></i> Packaging</h4>
+        <p class="leading-relaxed">Please note: A package packaging fee of <strong class="text-white">₹20/- per item</strong> is applicable on delivery and takeaway orders.</p>
+      </div>
+
+    </aside>
+
+    <!-- RIGHT GRID: Category Content Displays -->
+    <section class="lg:col-span-3 space-y-6">
+      
+      <!-- List Configuration Tools -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#d4af37]/30 pb-4">
+        <div>
+          <h2 id="currentCategoryTitle" class="font-luxury text-2xl md:text-3xl font-bold tracking-wider gold-text-gradient uppercase">Breakfast</h2>
+          <p id="currentCategoryDesc" class="text-xs text-gray-400 mt-1">Savor our wide selection of freshly made dishes.</p>
+        </div>
+        
+        <!-- Grid vs List Layout Switches -->
+        <div class="flex items-center space-x-2 self-start sm:self-auto">
+          <button id="layoutGridBtn" class="p-2 bg-[#132f25] text-[#d4af37] rounded-lg text-sm border border-[#d4af37]/25 focus:outline-none" title="Grid Layout">
+            <i class="fa fa-th-large"></i>
+          </button>
+          <button id="layoutListBtn" class="p-2 bg-[#0d211a] text-gray-400 rounded-lg text-sm border border-[#d4af37]/10 focus:outline-none" title="Line Menu Layout">
+            <i class="fa fa-bars"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div id="noResults" class="hidden text-center py-16 bg-[#0f241d]/50 rounded-2xl border border-[#d4af37]/10">
+        <i class="fa fa-magnifying-glass text-4xl text-[#d4af37]/40 mb-3"></i>
+        <h3 class="text-lg font-semibold text-white">No matches found</h3>
+        <p class="text-xs text-gray-400 mt-1">Please check your spelling or select another category above.</p>
+      </div>
+
+      <!-- DYNAMIC CARD GRID CONTAINER -->
+      <div id="menuItemsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6 transition-all duration-300">
+        <!-- Injected via Script -->
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- DRAWER MODAL SIDEBAR (CART) -->
+  <div id="cartModal" class="fixed inset-0 bg-black/75 backdrop-blur-xs z-50 flex justify-end transform translate-x-full transition-transform duration-300">
+    <div class="w-full max-w-md bg-[#0f241d] h-full flex flex-col shadow-2xl border-l border-[#d4af37]/30">
+      
+      <div class="p-4 border-b border-[#d4af37]/20 flex items-center justify-between gold-gradient-bg">
+        <div class="flex items-center space-x-2">
+          <i class="fa-solid fa-seedling text-[#d4af37] text-lg"></i>
+          <h3 class="font-luxury text-lg font-bold text-white">Review Order</h3>
+        </div>
+        <button id="closeCartBtn" class="text-gray-400 hover:text-white p-1">
+          <i class="fa fa-times text-xl"></i>
+        </button>
+      </div>
+
+      <!-- Items Section -->
+      <div id="cartItemsList" class="flex-grow overflow-y-auto p-4 space-y-4 no-scrollbar">
+        <!-- Injected List -->
+      </div>
+
+      <!-- Total Calculator Summary -->
+      <div class="p-4 bg-[#0a1814] border-t border-[#d4af37]/20 space-y-2.5">
+        <!-- Table Number Input Field -->
+        <div class="mb-3">
+          <label for="tableNumberInput" class="block text-[11px] uppercase tracking-widest text-[#d4af37] font-bold mb-1"><i class="fa-solid fa-chair mr-1"></i> Table Number</label>
+          <input id="tableNumberInput" type="text" placeholder="e.g. Table 5, Table 12 (or leave empty for Takeaway)" class="w-full bg-[#143228] text-xs text-white px-3 py-2 rounded-lg border border-[#d4af37]/20 focus:outline-none focus:border-[#d4af37] transition-all placeholder-gray-500">
+        </div>
+        
+        <div class="flex justify-between text-xs text-gray-400">
+          <span>Subtotal</span>
+          <span id="subtotalPrice">₹0</span>
+        </div>
+        <div class="flex justify-between text-xs text-gray-400">
+          <span>Packing Charges (₹20 per item)</span>
+          <span id="packCharge">₹0</span>
+        </div>
+        <div class="flex justify-between text-sm font-bold text-white pt-2.5 border-t border-dashed border-[#d4af37]/20">
+          <span>Total Balance</span>
+          <span class="text-[#d4af37]" id="grandTotalPrice">₹0</span>
+        </div>
+
+        <button id="checkoutBtn" class="w-full bg-[#d4af37] hover:bg-[#ebd077] text-[#0f241d] py-3.5 rounded-lg font-bold mt-4 tracking-widest text-xs uppercase shadow-lg transition-all flex items-center justify-center space-x-2">
+          <i class="fa-solid fa-paper-plane"></i>
+          <span>Send Order to WhatsApp</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- INTERACTIVE CUSTOMER FEEDBACK MODAL -->
+  <div id="feedbackModal" class="fixed inset-0 bg-black/85 backdrop-blur-xs z-50 flex items-center justify-center hidden p-4">
+    <div class="w-full max-w-md bg-[#0f241d] rounded-2xl border border-[#d4af37]/30 shadow-2xl overflow-hidden flex flex-col">
+      <div class="p-4 border-b border-[#d4af37]/20 flex items-center justify-between gold-gradient-bg">
+        <div class="flex items-center space-x-2">
+          <i class="fa-solid fa-star text-[#d4af37]"></i>
+          <h3 class="font-luxury text-base font-bold text-white">Share Your Experience</h3>
+        </div>
+        <button id="closeFeedbackBtn" class="text-gray-400 hover:text-white p-1">
+          <i class="fa fa-times text-lg"></i>
+        </button>
+      </div>
+      <div class="p-6 space-y-4">
+        <div class="text-center">
+          <p class="text-xs text-gray-300 mb-2">How was your dining experience with us?</p>
+          <div class="flex justify-center space-x-2.5 text-2xl" id="starRatingContainer">
+            <button class="star-btn text-gray-600 hover:text-[#d4af37] transition-all" data-rating="1"><i class="fa-solid fa-star"></i></button>
+            <button class="star-btn text-gray-600 hover:text-[#d4af37] transition-all" data-rating="2"><i class="fa-solid fa-star"></i></button>
+            <button class="star-btn text-gray-600 hover:text-[#d4af37] transition-all" data-rating="3"><i class="fa-solid fa-star"></i></button>
+            <button class="star-btn text-gray-600 hover:text-[#d4af37] transition-all" data-rating="4"><i class="fa-solid fa-star"></i></button>
+            <button class="star-btn text-gray-600 hover:text-[#d4af37] transition-all" data-rating="5"><i class="fa-solid fa-star"></i></button>
+          </div>
+        </div>
+        <div>
+          <label for="feedbackName" class="block text-[11px] uppercase tracking-widest text-[#d4af37] font-bold mb-1">Your Name</label>
+          <input id="feedbackName" type="text" placeholder="Enter your name" class="w-full bg-[#143228] text-xs text-white px-3 py-2 rounded-lg border border-[#d4af37]/20 focus:outline-none focus:border-[#d4af37] transition-all placeholder-gray-500">
+        </div>
+        <div>
+          <label for="feedbackComment" class="block text-[11px] uppercase tracking-widest text-[#d4af37] font-bold mb-1">Your Comments</label>
+          <textarea id="feedbackComment" rows="3" placeholder="Tell us what you loved, or how we can improve..." class="w-full bg-[#143228] text-xs text-white px-3 py-2 rounded-lg border border-[#d4af37]/20 focus:outline-none focus:border-[#d4af37] transition-all placeholder-gray-500 resize-none"></textarea>
+        </div>
+        <button id="submitFeedbackBtn" class="w-full bg-[#d4af37] hover:bg-[#ebd077] text-[#0f241d] py-3 rounded-lg font-bold tracking-widest text-xs uppercase shadow-lg transition-all flex items-center justify-center space-x-2">
+          <i class="fa-solid fa-paper-plane"></i>
+          <span>Submit Feedback</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING QUICK VIEW CART BUTTON (MOBILE ONLY) -->
+  <div class="fixed bottom-6 right-6 lg:hidden z-30">
+    <button id="floatingCartBtn" class="bg-[#d4af37] text-[#0f241d] p-4 rounded-full shadow-2xl hover:scale-105 transform active:scale-95 transition-all flex items-center justify-center relative">
+      <i class="fa-solid fa-utensils text-xl"></i>
+      <span id="floatingCartCount" class="absolute -top-1 -right-1 bg-red-600 text-white text-[9px] font-bold rounded-full w-5 h-5 flex items-center justify-center border-2 border-[#0b1814]">0</span>
+    </button>
+  </div>
+
+  <!-- MAIN FOOTER -->
+  <footer class="bg-[#0a1814] border-t border-[#d4af37]/20 py-8 text-center text-xs text-gray-400 mt-12">
+    <div class="max-w-7xl mx-auto px-4 space-y-4">
+      <div class="inline-block">
+        <!-- Footer Logo Mark with Auto-Background Removal -->
+        <div class="w-16 h-16 mx-auto relative flex items-center justify-center bg-black/40 rounded-full overflow-hidden p-1 shadow-inner border border-[#d4af37]/10 filter brightness-90">
+          <img src="1000329447.png" class="w-full h-full object-cover absolute inset-0 z-10" style="mix-blend-mode: screen;" alt="Golden Pine Logo" onerror="this.classList.add('hidden')">
+          <svg viewBox="0 0 100 100" class="w-10 h-10 text-[#d4af37]" fill="currentColor">
+            <path d="M50 5L30 35H45L25 55H42L15 80H45V92H55V80H85L58 55H75L55 35H70L50 5Z"/>
+          </svg>
+        </div>
+      </div>
+      <p class="font-luxury text-sm tracking-widest text-[#d4af37]">GOLDEN PINE RESTAURANT</p>
+      <p class="max-w-md mx-auto text-[11px] leading-relaxed">
+        Blending fresh regional ingredients and culinary mastery to deliver standard-setting Asian, Chinese, and Indian recipes.
+      </p>
+      
+      <!-- Social Media & Feedback footer links -->
+      <div class="flex flex-col items-center space-y-3 pt-2">
+        <div class="flex justify-center space-x-6 text-gray-400 text-lg">
+          <a href="https://instagram.com/golden_pine_dhaba" target="_blank" class="hover:text-[#d4af37] transition-all flex items-center space-x-2 text-xs">
+            <i class="fa-brands fa-instagram text-lg"></i>
+            <span class="font-semibold">@golden_pine_dhaba</span>
+          </a>
+        </div>
+        <button id="openFeedbackFooterBtn" class="text-xs text-gray-400 hover:text-[#d4af37] underline transition-all">
+          <i class="fa-regular fa-star mr-1"></i> Give us feedback
+        </button>
+      </div>
+
+      <div class="border-t border-[#d4af37]/10 pt-4 text-[10px]">
+        <p>&copy; 2026 Golden Pine Restaurant. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MENU SCRIPTING LOGIC -->
+  <script>
+    // Full parsed restaurant item dataset
+    const menuData = {
+      "Breakfast": {
+        desc: "Warm up with our selection of parathas, teas, maggie, and fresh egg breakfast variations",
+        items: [
+          { name: "Roti sabji", price: 100, veg: true },
+          { name: "Puri sabji", price: 120, veg: true },
+          { name: "Plain paratha", price: 110, veg: true },
+          { name: "Aloo paratha", price: 130, veg: true, tags: ["popular"] },
+          { name: "Gobi paratha", price: 150, veg: true },
+          { name: "Onion paratha", price: 150, veg: true },
+          { name: "Paneer paratha", price: 180, veg: true, tags: ["chef special"] },
+          { name: "Veg paratha", price: 160, veg: true },
+          { name: "Mix paratha", price: 200, veg: true },
+          { name: "Omlette", price: 60, veg: false, tags: ["egg"] },
+          { name: "Egg boiled (2pc)", price: 60, veg: false, tags: ["egg"] },
+          { name: "Egg poach", price: 60, veg: false, tags: ["egg"] },
+          { name: "Plain Maggie", price: 50, veg: true },
+          { name: "Veg Maggie", price: 80, veg: true },
+          { name: "Egg Maggie", price: 100, veg: false, tags: ["egg"] }
+        ]
+      },
+      "Noodles": {
+        desc: "Stir-fried Asian hakka chowmein noodle dishes with distinct Chinese herb seasonings",
+        items: [
+          { name: "Veg chow", price: 150, veg: true },
+          { name: "Egg chow", price: 170, veg: false, tags: ["egg"] },
+          { name: "Chicken chow", price: 190, veg: false },
+          { name: "Mix chow", price: 240, veg: false },
+          { name: "Veg Schezwan chow", price: 160, veg: true, tags: ["spicy"] },
+          { name: "Egg Schezwan chow", price: 180, veg: false, tags: ["egg", "spicy"] },
+          { name: "Chicken Schezwan chow", price: 220, veg: false, tags: ["spicy"] },
+          { name: "Mix Schezwan chow", price: 260, veg: false, tags: ["spicy"] },
+          { name: "Veg mushroom chow", price: 170, veg: true },
+          { name: "Egg mushroom chow", price: 190, veg: false, tags: ["egg"] },
+          { name: "Chicken mushroom chow", price: 220, veg: false },
+          { name: "Veg singapore chow", price: 170, veg: true },
+          { name: "Egg singapore chow", price: 190, veg: false, tags: ["egg"] },
+          { name: "Chicken singapore chow", price: 220, veg: false }
+        ]
+      },
+      "Fried Rice": {
+        desc: "Exotic and aromatic fried rice combinations stir-fried in high-heat woks",
+        items: [
+          { name: "Veg fried rice", price: 160, veg: true },
+          { name: "Egg fried rice", price: 180, veg: false, tags: ["egg"] },
+          { name: "Chicken fried rice", price: 200, veg: false, tags: ["popular"] },
+          { name: "Veg mushroom fried rice", price: 180, veg: true },
+          { name: "Egg mushroom fried rice", price: 200, veg: false, tags: ["egg"] },
+          { name: "Chicken mushroom fried rice", price: 230, veg: false },
+          { name: "Mix fried rice", price: 270, veg: false },
+          { name: "Veg Schezwan fried rice", price: 170, veg: true, tags: ["spicy"] },
+          { name: "Egg Schezwan fried rice", price: 190, veg: false, tags: ["egg", "spicy"] },
+          { name: "Chicken Schezwan fried rice", price: 220, veg: false, tags: ["spicy"] },
+          { name: "Mushroom Schezwan fried rice", price: 190, veg: true, tags: ["spicy"] },
+          { name: "Mix Schezwan fried rice", price: 280, veg: false, tags: ["spicy"] }
+        ]
+      },
+      "Chinese Chicken": {
+        desc: "Rich poultry dishes coated in delectable oriental sauces, cooked sweet & sour, chili or garlic style",
+        items: [
+          { name: "Chicken dry fry (bone)", price: 240, veg: false },
+          { name: "Chicken dry fry (boneless)", price: 280, veg: false, tags: ["chef special"] },
+          { name: "Chilly chicken (dry/gravy) (bone)", price: 240, veg: false, tags: ["popular"] },
+          { name: "Chilly chicken (dry/gravy) boneless", price: 280, veg: false },
+          { name: "Garlic chicken (gravy) (bone)", price: 260, veg: false },
+          { name: "Garlic chicken (gravy) (boneless)", price: 300, veg: false },
+          { name: "Chicken sweet & sour", price: 290, veg: false },
+          { name: "Chicken Schezwan", price: 290, veg: false, tags: ["spicy"] },
+          { name: "Chicken Manchurian (dry/gravy)", price: 320, veg: false },
+          { name: "Chicken with mushroom", price: 300, veg: false }
+        ]
+      },
+      "Soup & Soup Chow": {
+        desc: "Piping hot clear, sour, and manchow broths alongside filling soup chows",
+        items: [
+          { name: "Veg clear soup", price: 80, veg: true },
+          { name: "Chicken clear soup", price: 100, veg: false },
+          { name: "Veg hot & sour soup", price: 130, veg: true },
+          { name: "Veg manchow soup", price: 140, veg: true },
+          { name: "Chicken hot & sour soup", price: 160, veg: false, tags: ["spicy"] },
+          { name: "Chicken manchow soup", price: 180, veg: false },
+          { name: "Veg soup chow", price: 160, veg: true },
+          { name: "Veg mushroom soup chow", price: 180, veg: true },
+          { name: "Egg soup chow", price: 180, veg: false, tags: ["egg"] },
+          { name: "Egg mushroom soup chow", price: 200, veg: false, tags: ["egg"] },
+          { name: "Chicken soup chow", price: 200, veg: false },
+          { name: "Chicken mushroom soup chow", price: 230, veg: false },
+          { name: "Mix soup chow", price: 260, veg: false }
+        ]
+      },
+      "Chinese Veg": {
+        desc: "Crispy and spicy Asian vegetable appetizers, Manchurian and cottage cheese specialties",
+        items: [
+          { name: "Crispy chilly potato", price: 160, veg: true },
+          { name: "Chilly potato (dry/gravy)", price: 180, veg: true },
+          { name: "Chilli paneer (dry/gravy)", price: 280, veg: true, tags: ["popular"] },
+          { name: "Paneer Manchurian", price: 280, veg: true },
+          { name: "Paneer Schezwan", price: 280, veg: true, tags: ["spicy"] },
+          { name: "Chilly Gobi (dry/gravy)", price: 190, veg: true },
+          { name: "Crispy veg", price: 200, veg: true },
+          { name: "Veg Schezwan (dry/gravy)", price: 220, veg: true, tags: ["spicy"] },
+          { name: "Veg Manchurian (dry/gravy)", price: 220, veg: true },
+          { name: "Veg with mushroom (dry/gravy)", price: 260, veg: true },
+          { name: "French fries", price: 150, veg: true }
+        ]
+      },
+      "Veg Indian": {
+        desc: "Exquisite traditional vegetarian curries, rich paneers, and potato delicacies",
+        items: [
+          { name: "Aloo bhaji", price: 130, veg: true },
+          { name: "Aloo jeera", price: 150, veg: true },
+          { name: "Aloo Gobi", price: 230, veg: true },
+          { name: "Aloo dum", price: 200, veg: true },
+          { name: "Aloo bhujia", price: 130, veg: true },
+          { name: "Mix veg", price: 260, veg: true },
+          { name: "Kadai veg", price: 220, veg: true },
+          { name: "Tawa veg", price: 220, veg: true },
+          { name: "Matar paneer", price: 270, veg: true },
+          { name: "Paneer butter masala", price: 290, veg: true, tags: ["popular"] },
+          { name: "Kadai paneer", price: 260, veg: true },
+          { name: "Brinjal fry", price: 120, veg: true }
+        ]
+      },
+      "Fish Indian": {
+        desc: "Perfect local catch prepared crispy fried or tossed in rich Indian masala gravies",
+        items: [
+          { name: "Fish fry (2pc)", price: 180, veg: false },
+          { name: "Fish curry (2pc)", price: 200, veg: false, tags: ["popular"] },
+          { name: "Fish masala (2pc)", price: 220, veg: false }
+        ]
+      },
+      "Egg": {
+        desc: "Classic comfort egg curries, bhurjis, and masalas",
+        items: [
+          { name: "Egg boiled (2pc)", price: 60, veg: false, tags: ["egg"] },
+          { name: "Egg curry", price: 140, veg: false, tags: ["egg"] },
+          { name: "Egg bhurji", price: 120, veg: false, tags: ["egg"] },
+          { name: "Egg masala", price: 160, veg: false, tags: ["egg"] }
+        ]
+      },
+      "Chicken Indian": {
+        desc: "Mouth-watering chicken curries, bhartas, and Mughlai slow-cooked specials",
+        items: [
+          { name: "Chicken curry (4pcs)", price: 270, veg: false },
+          { name: "Chicken masala (4pc)", price: 300, veg: false },
+          { name: "Chicken kosha (4pc)", price: 350, veg: false, tags: ["chef special"] },
+          { name: "Chicken butter masala (4pc)", price: 360, veg: false, tags: ["popular"] },
+          { name: "Chicken mughlai (4pc)", price: 370, veg: false },
+          { name: "Chicken bharta (4pc)", price: 380, veg: false },
+          { name: "Chicken dopiaza (4pc)", price: 350, veg: false }
+        ]
+      },
+      "Roti & Rice": {
+        desc: "Soft breads and hand-tossed classic pulao variants",
+        items: [
+          { name: "Plain roti", price: 30, veg: true },
+          { name: "Butter roti", price: 40, veg: true },
+          { name: "Plain rice", price: 80, veg: true },
+          { name: "Jeera rice", price: 140, veg: true },
+          { name: "Veg pulao", price: 230, veg: true },
+          { name: "Peas pulao", price: 180, veg: true },
+          { name: "Paneer pulao", price: 200, veg: true },
+          { name: "Chicken pulao", price: 300, veg: false }
+        ]
+      },
+      "Dal": {
+        desc: "Lentil dishes perfectly tempered with traditional tarka",
+        items: [
+          { name: "Plain dal", price: 100, veg: true },
+          { name: "Dal fry", price: 130, veg: true },
+          { name: "Dal butter fry", price: 140, veg: true },
+          { name: "Dal tadka", price: 160, veg: true, tags: ["popular"] },
+          { name: "Butter dal tadka", price: 180, veg: true },
+          { name: "Egg dal tadka", price: 200, veg: false, tags: ["egg"] }
+        ]
+      },
+      "Salad & Papad": {
+        desc: "Accompaniments to complete your meal",
+        items: [
+          { name: "Papad (dry/fry)", price: 30, veg: true },
+          { name: "Masala papad", price: 80, veg: true },
+          { name: "Green salad", price: 120, veg: true }
+        ]
+      },
+      "Beverages": {
+        desc: "Fresh tea choices, traditional black coffees, and refreshing lime coolers",
+        items: [
+          { name: "Red tea", price: 20, veg: true },
+          { name: "Milk tea", price: 30, veg: true },
+          { name: "Lemon tea", price: 30, veg: true },
+          { name: "Coffee", price: 60, veg: true },
+          { name: "Black coffee", price: 40, veg: true },
+          { name: "Fresh lime water", price: 80, veg: true },
+          { name: "Mineral water", price: 20, veg: true }
+        ]
+      }
+    };
+
+    // Global State management
+    let activeCategory = "Breakfast";
+    let isGridLayout = true;
+    let searchQuery = "";
+    let cart = [];
+    let currentFeedbackRating = 0;
+
+    // DOM bindings
+    const categoryTabs = document.getElementById("categoryTabs");
+    const currentCategoryTitle = document.getElementById("currentCategoryTitle");
+    const currentCategoryDesc = document.getElementById("currentCategoryDesc");
+    const menuItemsGrid = document.getElementById("menuItemsGrid");
+    const noResults = document.getElementById("noResults");
+    
+    const layoutGridBtn = document.getElementById("layoutGridBtn");
+    const layoutListBtn = document.getElementById("layoutListBtn");
+    const searchInput = document.getElementById("searchInput");
+
+    const cartModal = document.getElementById("cartModal");
+    const viewCartBtn = document.getElementById("viewCartBtn");
+    const floatingCartBtn = document.getElementById("floatingCartBtn");
+    const closeCartBtn = document.getElementById("closeCartBtn");
+    const cartItemsList = document.getElementById("cartItemsList");
+    const cartCount = document.getElementById("cartCount");
+    const floatingCartCount = document.getElementById("floatingCartCount");
+    const subtotalPrice = document.getElementById("subtotalPrice");
+    const packCharge = document.getElementById("packCharge");
+    const grandTotalPrice = document.getElementById("grandTotalPrice");
+    const checkoutBtn = document.getElementById("checkoutBtn");
+    const tableNumberInput = document.getElementById("tableNumberInput");
+
+    // Feedback DOM Bindings
+    const feedbackModal = document.getElementById("feedbackModal");
+    const openFeedbackHeaderBtn = document.getElementById("openFeedbackHeaderBtn");
+    const openFeedbackFooterBtn = document.getElementById("openFeedbackFooterBtn");
+    const closeFeedbackBtn = document.getElementById("closeFeedbackBtn");
+    const submitFeedbackBtn = document.getElementById("submitFeedbackBtn");
+    const feedbackName = document.getElementById("feedbackName");
+    const feedbackComment = document.getElementById("feedbackComment");
+    const starBtns = document.querySelectorAll(".star-btn");
+
+    // Initialize tabs dynamically
+    function initializeTabs() {
+      categoryTabs.innerHTML = "";
+      
+      // All tab
+      const allBtn = document.createElement("button");
+      allBtn.className = `flex-shrink-0 px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-full border transition-all ${
+        activeCategory === "All" 
+          ? "bg-[#d4af37] text-[#0f241d] border-[#d4af37]" 
+          : "bg-[#10221c] text-gray-300 border-[#d4af37]/20 hover:border-[#d4af37]/60"
+      }`;
+      allBtn.textContent = "All Items";
+      allBtn.onclick = () => selectCategory("All");
+      categoryTabs.appendChild(allBtn);
+
+      // Other category tab items
+      Object.keys(menuData).forEach(cat => {
+        const btn = document.createElement("button");
+        btn.className = `flex-shrink-0 px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-full border transition-all ${
+          activeCategory === cat 
+            ? "bg-[#d4af37] text-[#0f241d] border-[#d4af37]" 
+            : "bg-[#10221c] text-gray-300 border-[#d4af37]/20 hover:border-[#d4af37]/60"
+        }`;
+        btn.textContent = cat;
+        btn.onclick = () => selectCategory(cat);
+        categoryTabs.appendChild(btn);
+      });
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      initializeTabs();
+      renderMenu();
+    }
+
+    // Dynamic rendering of menu items
+    function renderMenu() {
+      menuItemsGrid.innerHTML = "";
+      let hasMatches = false;
+
+      // Class layout assignments
+      if (isGridLayout) {
+        menuItemsGrid.className = "grid grid-cols-1 md:grid-cols-2 gap-6 transition-all duration-300";
+      } else {
+        menuItemsGrid.className = "flex flex-col space-y-3 max-w-4xl mx-auto transition-all duration-300";
+      }
+
+      // Banner update rules
+      if (activeCategory === "All") {
+        currentCategoryTitle.textContent = "All Chef Creations";
+        currentCategoryDesc.textContent = "A complete presentation of culinary masterpieces.";
+      } else {
+        currentCategoryTitle.textContent = activeCategory;
+        currentCategoryDesc.textContent = menuData[activeCategory].desc;
+      }
+
+      // Loop and filter values
+      Object.keys(menuData).forEach(cat => {
+        if (activeCategory !== "All" && activeCategory !== cat) return;
+
+        const items = menuData[cat].items;
+        items.forEach(item => {
+          // Search string matching
+          if (searchQuery && !item.name.toLowerCase().includes(searchQuery.toLowerCase())) {
+            return;
+          }
+
+          hasMatches = true;
+
+          if (isGridLayout) {
+            const card = document.createElement("div");
+            card.className = "bg-[#0f241d] p-5 rounded-xl border border-[#d4af37]/20 relative hover:border-[#d4af37]/50 transition-all flex flex-col justify-between shadow-md group";
+            
+            const vegLabel = item.veg 
+              ? `<span class="border border-green-600 p-0.5 rounded text-[9px] text-green-500 font-bold uppercase"><i class="fa fa-circle text-[7px] mr-1"></i>Veg</span>`
+              : `<span class="border border-red-600 p-0.5 rounded text-[9px] text-red-500 font-bold uppercase"><i class="fa fa-circle text-[7px] mr-1"></i>Non-Veg</span>`;
+
+            let badgeHtml = "";
+            if (item.tags) {
+              item.tags.forEach(t => {
+                const badgeColor = t === 'spicy' ? 'bg-orange-600/20 text-orange-400 border-orange-500/30' : 'bg-[#d4af37]/10 text-[#d4af37] border-[#d4af37]/20';
+                badgeHtml += `<span class="border ${badgeColor} px-2 py-0.5 rounded-full text-[9px] uppercase tracking-wider font-semibold">${t}</span>`;
+              });
+            }
+
+            card.innerHTML = `
+              <div>
+                <div class="flex items-start justify-between">
+                  <div class="space-y-1">
+                    <div class="flex items-center space-x-2">
+                      ${vegLabel}
+                      ${badgeHtml}
+                    </div>
+                    <h4 class="font-luxury text-base font-bold text-white tracking-wide mt-1">${item.name}</h4>
+                  </div>
+                  <span class="text-[#d4af37] font-bold text-base font-luxury">₹${item.price}</span>
+                </div>
+                <p class="text-xs text-gray-400 mt-2 leading-relaxed">Perfectly balanced signature recipe with freshly crushed spices and local mountain pine infusion aromas.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-gray-800/60 flex items-center justify-between">
+                <span class="text-[10px] text-gray-500">Authentic Style</span>
+                <button onclick="addItem('${item.name.replace(/'/g, "\\'")}', ${item.price})" class="bg-[#d4af37]/10 text-[#d4af37] border border-[#d4af37]/30 px-3.5 py-1.5 rounded-full text-xs font-bold hover:bg-[#d4af37] hover:text-[#0f241d] transition-all flex items-center space-x-1">
+                  <i class="fa fa-plus"></i> <span>Add</span>
+                </button>
+              </div>
+            `;
+            menuItemsGrid.appendChild(card);
+          } else {
+            // Traditional Line layout
+            const rowItem = document.createElement("div");
+            rowItem.className = "flex items-center justify-between py-3 border-b border-[#d4af37]/10 hover:bg-[#132f25]/20 px-2 rounded-lg transition-all group";
+            const typeDot = item.veg ? `<i class="fa fa-circle text-[8px] text-green-500 mr-2"></i>` : `<i class="fa fa-circle text-[8px] text-red-500 mr-2"></i>`;
+
+            rowItem.innerHTML = `
+              <div class="flex items-center space-x-3 flex-grow">
+                ${typeDot}
+                <div>
+                  <h4 class="text-sm font-semibold text-white tracking-wide group-hover:text-[#d4af37] transition-all">${item.name}</h4>
+                </div>
+              </div>
+              <div class="flex-grow border-b border-dotted border-gray-700 mx-4 hidden sm:block"></div>
+              <div class="flex items-center space-x-4">
+                <span class="text-sm font-bold text-[#d4af37] font-luxury">₹${item.price}</span>
+                <button onclick="addItem('${item.name.replace(/'/g, "\\'")}', ${item.price})" class="text-xs bg-[#d4af37]/10 text-[#d4af37] px-3 py-1 rounded-full hover:bg-[#d4af37] hover:text-[#0f241d] transition-all font-semibold">
+                  + Add
+                </button>
+              </div>
+            `;
+            menuItemsGrid.appendChild(rowItem);
+          }
+        });
+      });
+
+      if (!hasMatches) {
+        noResults.classList.remove("hidden");
+      } else {
+        noResults.classList.add("hidden");
+      }
+    }
+
+    // Layout configuration event controls
+    layoutGridBtn.onclick = () => {
+      isGridLayout = true;
+      layoutGridBtn.className = "p-2 bg-[#132f25] text-[#d4af37] rounded-lg text-sm border border-[#d4af37]/25 focus:outline-none";
+      layoutListBtn.className = "p-2 bg-[#0d211a] text-gray-400 rounded-lg text-sm border border-[#d4af37]/10 focus:outline-none";
+      renderMenu();
+    };
+
+    layoutListBtn.onclick = () => {
+      isGridLayout = false;
+      layoutListBtn.className = "p-2 bg-[#132f25] text-[#d4af37] rounded-lg text-sm border border-[#d4af37]/25 focus:outline-none";
+      layoutGridBtn.className = "p-2 bg-[#0d211a] text-gray-400 rounded-lg text-sm border border-[#d4af37]/10 focus:outline-none";
+      renderMenu();
+    };
+
+    // Live filtering trigger
+    searchInput.oninput = (e) => {
+      searchQuery = e.target.value;
+      renderMenu();
+    };
+
+    // Simple reactive Order Cart logic
+    window.addItem = function(name, price) {
+      const match = cart.find(i => i.name === name);
+      if (match) {
+        match.quantity++;
+      } else {
+        cart.push({ name, price, quantity: 1 });
+      }
+      updateCartUI();
+      triggerNotification(`${name} selected`);
+    };
+
+    function updateCartUI() {
+      const counts = cart.reduce((total, i) => total + i.quantity, 0);
+      cartCount.textContent = counts;
+      floatingCartCount.textContent = counts;
+
+      cartItemsList.innerHTML = "";
+      if (cart.length === 0) {
+        cartItemsList.innerHTML = `
+          <div class="text-center py-12 text-gray-400">
+            <i class="fa fa-utensils text-3xl text-gray-600 mb-3"></i>
+            <p class="text-xs">Your dining basket is currently empty.</p>
+          </div>
+        `;
+      } else {
+        cart.forEach(item => {
+          const div = document.createElement("div");
+          div.className = "flex items-center justify-between bg-[#143228] p-3 rounded-lg border border-[#d4af37]/10";
+          div.innerHTML = `
+            <div>
+              <h5 class="text-xs font-semibold text-white">${item.name}</h5>
+              <span class="text-[11px] text-[#d4af37]">₹${item.price} each</span>
+            </div>
+            <div class="flex items-center space-x-2">
+              <button onclick="changeQuantity('${item.name.replace(/'/g, "\\'")}', -1)" class="w-5 h-5 bg-[#0f241d] rounded text-xs text-[#d4af37] hover:bg-[#d4af37] hover:text-[#0f241d] flex items-center justify-center">-</button>
+              <span class="text-xs font-bold text-white w-4 text-center">${item.quantity}</span>
+              <button onclick="changeQuantity('${item.name.replace(/'/g, "\\'")}', 1)" class="w-5 h-5 bg-[#0f241d] rounded text-xs text-[#d4af37] hover:bg-[#d4af37] hover:text-[#0f241d] flex items-center justify-center">+</button>
+            </div>
+          `;
+          cartItemsList.appendChild(div);
+        });
+      }
+
+      // Calculations
+      const sub = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      subtotalPrice.textContent = `₹${sub}`;
+      
+      // Update packaging calculations to: 20 per item
+      const totalItemsQuantity = cart.reduce((sum, item) => sum + item.quantity, 0);
+      const packing = totalItemsQuantity * 20;
+      packCharge.textContent = `₹${packing}`;
+      
+      grandTotalPrice.textContent = `₹${sub + packing}`;
+    }
+
+    window.changeQuantity = function(name, delta) {
+      const item = cart.find(i => i.name === name);
+      if (item) {
+        item.quantity += delta;
+        if (item.quantity <= 0) {
+          cart = cart.filter(i => i.name !== name);
+        }
+        updateCartUI();
+      }
+    };
+
+    function triggerNotification(text) {
+      const toast = document.createElement("div");
+      toast.className = "fixed bottom-24 left-1/2 transform -translate-x-1/2 bg-[#d4af37] text-[#0f241d] px-4 py-2 rounded-full text-xs font-bold shadow-xl z-50 transition-all pointer-events-none";
+      toast.innerHTML = `<i class="fa fa-circle-check mr-2"></i> ${text}`;
+      document.body.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        setTimeout(() => toast.remove(), 300);
+      }, 1500);
+    }
+
+    // Modal Control setup
+    viewCartBtn.onclick = () => cartModal.classList.remove("translate-x-full");
+    floatingCartBtn.onclick = () => cartModal.classList.remove("translate-x-full");
+    closeCartBtn.onclick = () => cartModal.classList.add("translate-x-full");
+
+    // Checkout Order Summary Generation & Copying fallback protocol
+    checkoutBtn.onclick = () => {
+      if (cart.length === 0) {
+        triggerNotification("Your basket is empty!");
+        return;
+      }
+      
+      const tableNum = tableNumberInput.value.trim();
+      
+      let msgText = `*Golden Pine Restaurant Order Summary*\n`;
+      msgText += `===================================\n`;
+      
+      if (tableNum) {
+        msgText += `*Table Number:* ${tableNum}\n`;
+      } else {
+        msgText += `*Type:* Takeaway / Delivery\n`;
+      }
+      
+      msgText += `===================================\n`;
+      cart.forEach(item => {
+        msgText += `• *${item.name}* x ${item.quantity} = ₹${item.price * item.quantity}\n`;
+      });
+      textRow = `-----------------------------------\n`;
+      msgText += textRow;
+      const sub = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      const totalItemsQuantity = cart.reduce((sum, item) => sum + item.quantity, 0);
+      const packingCharges = totalItemsQuantity * 20;
+      
+      msgText += `*Subtotal:* ₹${sub}\n`;
+      msgText += `*Packing (₹20/item):* ₹${packingCharges}\n`;
+      msgText += `*Total Balance:* ₹${sub + packingCharges}\n\n`;
+      msgText += `Please initiate my order!`;
+
+      // Copying fallback workflow (safeguards iframe environments)
+      const input = document.createElement("textarea");
+      document.body.appendChild(input);
+      input.value = msgText;
+      input.select();
+      document.execCommand('copy');
+      document.body.removeChild(input);
+
+      triggerNotification("Order copied! Directing to WhatsApp...");
+      setTimeout(() => {
+        window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msgText)}`, '_blank');
+      }, 1000);
+    };
+
+    // Feedback logic implementation
+    openFeedbackHeaderBtn.onclick = () => feedbackModal.classList.remove("hidden");
+    openFeedbackFooterBtn.onclick = () => feedbackModal.classList.remove("hidden");
+    closeFeedbackBtn.onclick = () => {
+      feedbackModal.classList.add("hidden");
+      resetFeedbackForm();
+    };
+
+    // Stars Selection Event handlers
+    starBtns.forEach(btn => {
+      btn.onclick = () => {
+        currentFeedbackRating = parseInt(btn.getAttribute("data-rating"));
+        updateStarsDisplay();
+      };
+    });
+
+    function updateStarsDisplay() {
+      starBtns.forEach(btn => {
+        const rating = parseInt(btn.getAttribute("data-rating"));
+        if (rating <= currentFeedbackRating) {
+          btn.classList.remove("text-gray-600");
+          btn.classList.add("text-[#d4af37]");
+        } else {
+          btn.classList.add("text-gray-600");
+          btn.classList.remove("text-[#d4af37]");
+        }
+      });
+    }
+
+    function resetFeedbackForm() {
+      feedbackName.value = "";
+      feedbackComment.value = "";
+      currentFeedbackRating = 0;
+      updateStarsDisplay();
+    }
+
+    submitFeedbackBtn.onclick = () => {
+      const name = feedbackName.value.trim();
+      const comment = feedbackComment.value.trim();
+
+      if (currentFeedbackRating === 0) {
+        triggerNotification("Please select a star rating!");
+        return;
+      }
+
+      // Format feedback message to share on WhatsApp or save
+      let feedbackText = `*Golden Pine Restaurant - Customer Feedback*\n`;
+      feedbackText += `===================================\n`;
+      feedbackText += `*Rating:* ${"★".repeat(currentFeedbackRating)}${"☆".repeat(5 - currentFeedbackRating)}\n`;
+      if (name) feedbackText += `*Customer Name:* ${name}\n`;
+      if (comment) feedbackText += `*Comments:* ${comment}\n`;
+      feedbackText += `===================================\n`;
+      feedbackText += `Thank you for choosing Golden Pine!`;
+
+      // Copying fallback workflow
+      const input = document.createElement("textarea");
+      document.body.appendChild(input);
+      input.value = feedbackText;
+      input.select();
+      document.execCommand('copy');
+      document.body.removeChild(input);
+
+      triggerNotification("Feedback submitted! Directing to WhatsApp...");
+      setTimeout(() => {
+        window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(feedbackText)}`, '_blank');
+        feedbackModal.classList.add("hidden");
+        resetFeedbackForm();
+      }, 1000);
+    };
+
+    // Load elements
+    window.onload = function() {
+      initializeTabs();
+      renderMenu();
+      updateCartUI();
+    };
+  </script>
+</body>
+</html>
+
+```
